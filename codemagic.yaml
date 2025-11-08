@@ -1,0 +1,22 @@
+workflows:
+  android-debug:
+    name: Android Debug APK
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      groups:
+        - google_credentials
+      vars:
+        JAVA_VERSION: 17
+    scripts:
+      - name: Set up JDK
+        script: |
+          sudo update-java-alternatives --list
+          sudo update-alternatives --set java /usr/lib/jvm/java-17-openjdk-amd64/bin/java
+      - name: Build Debug APK
+        script: ./gradlew :app:assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/app-debug.apk
+    publishing:
+      scripts:
+        - echo "Build finished. Download artifact from 'Artifacts' tab."
